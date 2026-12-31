@@ -18,7 +18,7 @@ npm test
 ## 特徴
 
 - **自分の歩幅で始められる独立コア**  
-  Microformats2 の生成と読み取り、Webmention の送受信を単体で完結させています。ほかのパッケージには依存しません。Node.js（22.18 以上）、Deno、Bun、Cloudflare Workers で動き、`Request` を渡せるサイトやフレームワークへ必要な分だけ組み込めます。
+  Microformats2 の生成と読み取り、Webmention の送受信を単体で完結させています。ほかのパッケージには依存しません。Node.js（22.18 以上）、Deno、Bun、Cloudflare Workers（いまのところ、手元の実行環境で確認）で動き、`Request` を渡せるサイトやフレームワークへ必要な分だけ組み込めます。
 - **つなぎたいときに差し込める橋（オプション連携）**  
   ActivityPub / Fediverse などとの連携は、コアの外側から差し込む `bridge` として設計しています。IndieWeb 単体で静かに使い続けることも、Fediverse へ窓をひらくことも自由に選べます。Fedify 用のアダプタ（`@tsjebi/fedify`）は、まだありません。
 - **公開したあとの時間にも寄り添う**  
