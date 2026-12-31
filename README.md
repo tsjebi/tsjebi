@@ -81,4 +81,4 @@ app.post("/webmention", (c) => tsjebi.handleWebmention(c.req.raw, c.executionCtx
 
 ## ライセンス
 
-TBD
+[Blue Oak Model License 1.0.0](LICENSE)
