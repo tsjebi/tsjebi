@@ -1,5 +1,5 @@
 import { collectLinks } from "./microformats.ts";
-import { parseHttpUrl } from "./url.ts";
+import { houseAt, parseHttpUrl } from "./url.ts";
 import { reasonOf, type Visit } from "./visit.ts";
 import { deliver } from "./webmention.ts";
 import type { Awaitable, Bridge, BridgeHistory, BridgeStatus, Change, Delivery, Page, PublishInput, PublishReport, Store } from "./types.ts";
@@ -8,6 +8,7 @@ export interface PublishEnv {
   store: Store;
   renderPage: (page: Page) => Awaitable<string>;
   bridge: Bridge | undefined;
+  home: string | undefined;
   visit: Visit;
 }
 
@@ -17,10 +18,12 @@ export const publishPage = async (env: PublishEnv, input: PublishInput): Promise
   for (const url of [page.url, page.inReplyTo]) {
     if (url !== undefined && !parseHttpUrl(url)) throw new TypeError(`not an http(s) URL: ${url}`);
   }
+  const isInside = houseAt(env.home ?? new URL("/", page.url).href);
+  if (!isInside(new URL(page.url))) throw new TypeError(`${page.url} is outside home ${env.home}`);
   const isPublic = page.visibility === "public";
 
   const html = await env.renderPage(page);
-  const links = isPublic ? collectLinks(html, page.url) : [];
+  const links = isPublic ? collectLinks(html, page.url, isInside) : [];
   const removed = [...new Set(prevTargets)].filter((target) => !links.includes(target));
 
   // 知らせる前に、届くかもしれない相手を全部書いておく。

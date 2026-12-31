@@ -48,6 +48,20 @@ app.post("/webmention", (c) => tsjebi.handleWebmention(c.req.raw));
 
 `renderPage` を渡すと、HTML を自分で作れます。渡さなければ、`h-entry`、`h-card`、`u-in-reply-to` のついた小さな HTML になります。
 
+### 同じ軒先に、何軒もあるとき
+
+`https://community.example/tsjebi` と `/tabi` のように、一つのオリジンに何軒もあるなら、家ごとに `home` を書きます。家の外へのリンクには、お隣でも便りが届きます。
+
+```ts
+const house = (home: string) => createTsjebi({ store, home });
+
+await house("https://community.example/tsjebi").publishPage({
+  page: { url: "https://community.example/tsjebi/notes/1", body: "お隣の https://community.example/tabi へ", author: "しろ", visibility: "public" },
+});
+```
+
+書かなければ、同じオリジンの全部が自分の家です。受け口は、軒先に一つあれば足ります。
+
 ### サイトの側でしてほしいこと
 
 1. **受け口を知らせる:** ページに `Link: </webmention>; rel="webmention"` を付けてください。

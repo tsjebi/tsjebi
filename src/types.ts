@@ -53,7 +53,7 @@ export interface PublishReport {
   url: string;
   html: string;
   deliveries: Delivery[];
-  /** いまページにある外へのリンク + 取り消しに失敗した相手 */
+  /** いまページにある、家の外へのリンク + 取り消しに失敗した相手 */
   nextTargets: string[];
   bridge: BridgeStatus;
   nextBridged: BridgeHistory;

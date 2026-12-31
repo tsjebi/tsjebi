@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderMicroformats2 } from "../src/index.ts";
 import { collectLinks, readMention } from "../src/microformats.ts";
+import { houseAt } from "../src/url.ts";
 import { page } from "./web.ts";
 
-const links = (html: string) => collectLinks(html, "https://me.example/1");
+const links = (html: string) => collectLinks(html, "https://me.example/1", houseAt("https://me.example/"));
 
 test("書いた文字は、ぜんぶ文字のまま出る", () => {
   const html = renderMicroformats2(page(`<script>alert("x")</script> & 'y'`, { author: `"><img onerror=x>`, inReplyTo: `https://b.example/"onclick="x` }));

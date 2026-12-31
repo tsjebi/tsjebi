@@ -4,6 +4,7 @@ import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import { isInternalAddress, isInternalHost } from "../src/address.ts";
 import { collectLinks, readMention } from "../src/microformats.ts";
+import { houseAt } from "../src/url.ts";
 import { createVisit, DEFAULT_LIMITS, systemLookup } from "../src/visit.ts";
 import { fakeWeb, html, status } from "./web.ts";
 
@@ -117,7 +118,7 @@ test("わざと崩した 1 MB の HTML でも、すぐ読み終わる", () => {
   };
   for (const [name, text] of Object.entries(nasty)) {
     const start = performance.now();
-    collectLinks(text, "https://me.example/1");
+    collectLinks(text, "https://me.example/1", houseAt("https://me.example/"));
     readMention(text + `"'--><a href=https://me.example/1>`, "https://you.example/", "https://me.example/1");
     const ms = performance.now() - start;
     assert.ok(ms < 1_500, `${name}: ${Math.round(ms)} ms`);

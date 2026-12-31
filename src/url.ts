@@ -6,6 +6,16 @@ export const parseHttpUrl = (text: string, base?: string): URL | undefined => {
 };
 
 /**
+ * home から始まる URL を「自分の家の中」とする。
+ * /tsjebi なら、/tsjebi と /tsjebi/notes/1 は中、/tsjebi2 や /Tsjebi はご近所です。
+ */
+export const houseAt = (home: string) => {
+  const { origin, pathname } = new URL(home);
+  const path = pathname.replace(/\/+$/, "");
+  return (url: URL) => url.origin === origin && (url.pathname === path || url.pathname.startsWith(`${path}/`));
+};
+
+/**
  * 文章の中の URL を見つける。
  * 「https://b.example/を見て」のように日本語が続いても切れるよう、ASCII の範囲だけを URL とみなします。
  */

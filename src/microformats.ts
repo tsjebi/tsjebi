@@ -41,20 +41,19 @@ const isEntry = (t: Token) => hasClass(t, "h-entry");
 const isAuthor = (t: Token) => hasClass(t, "p-author");
 
 /**
- * ページから外へのリンクを集める。
+ * ページから、家の外へのリンクを集める。
  * h-entry があればその中だけを見るので、ヘッダーやフッターのリンクへは便りが飛びません。
  * 相手が文字どおりに照合できるよう、書いてあるままの形で返します。
  */
-export const collectLinks = (html: string, pageUrl: string): string[] => {
+export const collectLinks = (html: string, pageUrl: string, isInside: (url: URL) => boolean): string[] => {
   const tokens = scan(html);
   const entry = without(regions(tokens, isEntry)[0] ?? tokens, isAuthor);
-  const here = new URL(pageUrl).origin;
   const links = new Set<string>();
   for (const token of entry) {
     if (token.type !== "open" || token.tag !== "a") continue;
     const href = token.attrs.get("href")?.trim();
     const url = href && parseHttpUrl(href, pageUrl);
-    if (url && url.origin !== here) links.add(URL.canParse(href) ? href : url.href);
+    if (url && !isInside(url)) links.add(URL.canParse(href) ? href : url.href);
   }
   return [...links];
 };
