@@ -1,0 +1,22 @@
+{
+  "name": "tsjebi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "軒先から軒先へ、便りを運ぶ小さな IndieWeb ライブラリ",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist", "docs"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "example": "node examples/two-sites.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}
