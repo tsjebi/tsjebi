@@ -1,5 +1,7 @@
 # Tsjebi の設計
 
+日本語 | [한국어](design.ko.md)
+
 `sara` の参照フロー v5 と、手書きのノートを TypeScript に移したものです。  
 相手のサイトから見える所は [W3C Webmention](https://www.w3.org/TR/webmention/) に、それ以外はノートに合わせています。
 
